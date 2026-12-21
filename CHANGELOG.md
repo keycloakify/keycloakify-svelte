@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-21] — Keycloak 27 login theme compatibility (keycloakify 11.16.7)
+
+**Type:** bugfix
+
+### Changes
+
+- **Login theme works on Keycloak 27**: keycloakify 11.16.7 no longer builds the login theme on top of Keycloak's
+  `keycloak` login theme (removed in Keycloak 27) and ships its own auth checker script. The login
+  `Template.useInitialize` now takes the stylesheet list and the auth checker path from
+  `keycloakify/bin/shared/loginTheme` (`loginThemeCommonStyles`, `loginThemeStyle`, `loginThemeAuthCheckerPath`),
+  as the React template does, so it loads `js/keycloakify-authChecker.js` instead of `js/authChecker.js`.
+  Rebuild the theme with keycloakify 11.16.7 or later before upgrading to Keycloak 27.
+- **`Info` and `LogoutConfirm` no longer crash without a client**: the "back to application" link reads
+  `client?.baseUrl`, as in keycloakify.
+- **Peer dependency raised**: `keycloakify` `^11.16.7` (was `^11.16.4`), required by the new
+  `keycloakify/bin/shared/loginTheme` import. The login `kcClsx` default classes, now also defined there, are imported
+  from keycloakify unchanged.
+- Verified: `pnpm svelte:check` (0 errors), `pnpm build` (publint: all good), `eslint .`, `pnpm _format
+  --list-different`.
+
+### Files modified
+
+- `src/login/Template.useInitialize.ts` — stylesheets and auth checker path from `keycloakify/bin/shared/loginTheme`
+- `src/login/pages/Info.svelte` — `client?.baseUrl`
+- `src/login/pages/LogoutConfirm.svelte` — `client?.baseUrl`
+- `package.json` — `keycloakify` `^11.16.7` in `peerDependencies` and `devDependencies`
+- `pnpm-lock.yaml` — keycloakify 11.16.7
+
 **═══════════════════ v2.0.1 — released 2026-11-13 ═══════════════════**
 
 ## [2026-11-13] — Peer dependencies raised, lockfile refresh

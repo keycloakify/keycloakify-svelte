@@ -69,7 +69,7 @@
       </div>
     </form>
     <div id="kc-info-message">
-      {#if !logoutConfirm.skipLink && client.baseUrl}
+      {#if !logoutConfirm.skipLink && client?.baseUrl}
         <p>
           <a href={client.baseUrl}>{@render msg('backToApplication')()}</a>
         </p>

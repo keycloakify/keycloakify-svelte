@@ -1,6 +1,7 @@
 import type { KcContext } from '#keycloakify-svelte/login/KcContext/index.js';
 import { useInsertLinkTags } from '#keycloakify-svelte/tools/useInsertLinkTags.js';
 import { useInsertScriptTags } from '#keycloakify-svelte/tools/useInsertScriptTags.js';
+import { loginThemeAuthCheckerPath, loginThemeCommonStyles, loginThemeStyle } from 'keycloakify/bin/shared/loginTheme';
 import { assert } from 'keycloakify/tools/assert';
 import { onMount } from 'svelte';
 
@@ -29,11 +30,8 @@ export function useInitialize(params: { kcContext: KcContextLike; doUseDefaultCs
     hrefs: !doUseDefaultCss
       ? []
       : [
-          `${url.resourcesCommonPath}/node_modules/@patternfly/patternfly/patternfly.min.css`,
-          `${url.resourcesCommonPath}/node_modules/patternfly/dist/css/patternfly.min.css`,
-          `${url.resourcesCommonPath}/node_modules/patternfly/dist/css/patternfly-additions.min.css`,
-          `${url.resourcesCommonPath}/lib/pficon/pficon.css`,
-          `${url.resourcesPath}/css/login.css`,
+          ...loginThemeCommonStyles.map((path) => `${url.resourcesCommonPath}/${path}`),
+          `${url.resourcesPath}/${loginThemeStyle}`,
         ],
   });
 
@@ -54,7 +52,7 @@ export function useInitialize(params: { kcContext: KcContextLike; doUseDefaultCs
       {
         type: 'module',
         textContent: [
-          `import { startSessionPolling, checkAuthSession } from "${url.resourcesPath}/js/authChecker.js";`,
+          `import { startSessionPolling, checkAuthSession } from "${url.resourcesPath}/${loginThemeAuthCheckerPath}";`,
           ``,
           `startSessionPolling("${kcContext.url.ssoLoginInOtherTabsUrl}");`,
           kcContext.authenticationSession === undefined

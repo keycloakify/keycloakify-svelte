@@ -57,7 +57,7 @@
         <p>
           <a href={actionUri}>{@render msg('proceedWithAction')()}</a>
         </p>
-      {:else if client.baseUrl}<p>
+      {:else if client?.baseUrl}<p>
           <a href={client.baseUrl}>{@render msg('backToApplication')()}</a>
         </p>
       {/if}
