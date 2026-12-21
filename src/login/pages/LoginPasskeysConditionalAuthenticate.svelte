@@ -166,9 +166,9 @@
                   </div>
                 {/if}
                 <div class={kcClsx('kcSelectAuthListItemDescriptionClass')}>
-                  <span id={`kc-webauthn-authenticator-createdlabel-${i}`}
-                    >{@render msg('passkey-createdAt-label')()}</span
-                  >
+                  <span id={`kc-webauthn-authenticator-createdlabel-${i}`}>
+                    {@render msg('passkey-createdAt-label')()}
+                  </span>
                   <span id={`kc-webauthn-authenticator-created-${i}`}>{authenticator.createdAt}</span>
                 </div>
               </div>

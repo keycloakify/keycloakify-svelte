@@ -93,8 +93,10 @@
             <span
               id="input-error-password"
               class={kcClsx('kcInputErrorMessageClass')}
-              aria-live="polite">{@html kcSanitize(messagesPerField.get('password'))}</span
+              aria-live="polite"
             >
+              {@html kcSanitize(messagesPerField.get('password'))}
+            </span>
           {/if}
         </div>
         <div class={kcClsx('kcFormGroupClass', 'kcFormSettingClass')}>

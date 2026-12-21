@@ -138,8 +138,10 @@
           <span
             id="input-error-otp-code"
             class={kcClsx('kcInputErrorMessageClass')}
-            aria-live="polite">{@html kcSanitize(messagesPerField.get('totp'))}</span
+            aria-live="polite"
           >
+            {@html kcSanitize(messagesPerField.get('totp'))}
+          </span>
         {/if}
       </div>
       <input
@@ -178,8 +180,10 @@
           <span
             id="input-error-otp-label"
             class={kcClsx('kcInputErrorMessageClass')}
-            aria-live="polite">{@html kcSanitize(messagesPerField.get('userLabel'))}</span
+            aria-live="polite"
           >
+            {@html kcSanitize(messagesPerField.get('userLabel'))}
+          </span>
         {/if}
       </div>
     </div>

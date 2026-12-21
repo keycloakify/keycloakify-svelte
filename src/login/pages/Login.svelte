@@ -103,9 +103,9 @@
                     aria-hidden="true"
                   ></i>
                 {/if}
-                <span class={clsx(kcClsx('kcFormSocialAccountNameClass'), p.iconClasses && 'kc-social-icon-text')}
-                  >{@html kcSanitize(p.displayName)}</span
-                >
+                <span class={clsx(kcClsx('kcFormSocialAccountNameClass'), p.iconClasses && 'kc-social-icon-text')}>
+                  {@html kcSanitize(p.displayName)}
+                </span>
               </a>
             </li>
           {/each}
@@ -153,8 +153,10 @@
                 <span
                   id="input-error"
                   class={kcClsx('kcInputErrorMessageClass')}
-                  aria-live="polite">{@html kcSanitize(messagesPerField.getFirstError('username', 'password'))}</span
+                  aria-live="polite"
                 >
+                  {@html kcSanitize(messagesPerField.getFirstError('username', 'password'))}
+                </span>
               {/if}
             </div>
           {/if}
@@ -186,8 +188,10 @@
               <span
                 id="input-error"
                 class={kcClsx('kcInputErrorMessageClass')}
-                aria-live="polite">{@html kcSanitize(messagesPerField.getFirstError('username', 'password'))}</span
+                aria-live="polite"
               >
+                {@html kcSanitize(messagesPerField.getFirstError('username', 'password'))}
+              </span>
             {/if}
           </div>
 

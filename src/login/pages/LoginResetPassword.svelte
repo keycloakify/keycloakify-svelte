@@ -79,8 +79,10 @@
           <span
             id="input-error-username"
             class={kcClsx('kcInputErrorMessageClass')}
-            aria-live="polite">{@html kcSanitize(messagesPerField.get('username'))}</span
+            aria-live="polite"
           >
+            {@html kcSanitize(messagesPerField.get('username'))}
+          </span>
         {/if}
       </div>
     </div>

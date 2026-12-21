@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-21] — Dependency update
+
+**Type:** chore
+
+### Changes
+
+- Dev dependencies bumped to their latest minor/patch versions (Svelte 5.63, SvelteKit 3.5, svelte-check 4.8,
+  prettier-plugin-svelte 4.2, eslint 10.17, vite 8.4), pnpm 12.30.1. Peer dependency ranges unchanged.
+- prettier-plugin-svelte 4.2 puts the content of inline error `<span>`s on its own line: whitespace at the start and
+  end of an element is dropped by Svelte 5, so the rendered markup is unchanged.
+
+### Files modified
+
+- `package.json`, `pnpm-lock.yaml` — dependency bumps
+- `src/account/pages/Totp.svelte`, `src/login/pages/Login*.svelte` (7 files) — prettier reformatting
+
 ## [2026-12-21] — Keycloak 27 login theme compatibility (keycloakify 11.16.7)
 
 **Type:** bugfix

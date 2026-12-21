@@ -74,8 +74,10 @@
           <span
             id="input-error-password"
             class={kcClsx('kcInputErrorMessageClass')}
-            aria-live="polite">{@html kcSanitize(messagesPerField.get('password'))}</span
+            aria-live="polite"
           >
+            {@html kcSanitize(messagesPerField.get('password'))}
+          </span>
         {/if}
       </div>
     </div>
@@ -111,8 +113,10 @@
           <span
             id="input-error-password-confirm"
             class={kcClsx('kcInputErrorMessageClass')}
-            aria-live="polite">{@html kcSanitize(messagesPerField.get('password-confirm'))}</span
+            aria-live="polite"
           >
+            {@html kcSanitize(messagesPerField.get('password-confirm'))}
+          </span>
         {/if}
       </div>
     </div>
