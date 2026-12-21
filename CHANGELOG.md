@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+**═══════════════════ v2.0.2 — released 2026-12-21 ═══════════════════**
+
 ## [2026-12-21] — `{@const}` tags migrated to declaration tags
 
 **Type:** chore
