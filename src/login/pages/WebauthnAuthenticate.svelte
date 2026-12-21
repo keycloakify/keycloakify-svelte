@@ -146,7 +146,7 @@
                       class={kcClsx('kcSelectAuthListItemDescriptionClass')}
                     >
                       {#each authenticator.transports.displayNameProperties as displayNameProperty, i (displayNameProperty)}
-                        {@const hasNext = i !== authenticator.transports.displayNameProperties.length - 1}
+                        {const hasNext = $derived(i !== authenticator.transports.displayNameProperties.length - 1)}
                         {@render advancedMsg(displayNameProperty)()}
                         {#if hasNext}<span>, </span>{/if}
                       {/each}

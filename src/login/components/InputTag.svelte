@@ -91,7 +91,7 @@
     })}
 />
 {#if fieldIndex !== undefined && valueOrValues instanceof Array}
-  {@const values = valueOrValues}
+  {const values = $derived(valueOrValues)}
   <FieldErrors
     {attribute}
     {kcClsx}

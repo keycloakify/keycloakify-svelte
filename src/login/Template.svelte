@@ -100,7 +100,7 @@
                   class={kcClsx('kcLocaleListClass')}
                 >
                   {#each enabledLanguages as enabledLanguage, i (enabledLanguage.languageTag)}
-                    {@const { label, href } = enabledLanguage}
+                    {const { label, href } = $derived(enabledLanguage)}
                     <li
                       class={kcClsx('kcLocaleListItemClass')}
                       role="none"

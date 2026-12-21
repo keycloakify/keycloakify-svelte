@@ -13,7 +13,7 @@
 </script>
 
 {#snippet fieldErrors()}
-  {@const _displayableErrors = displayableErrors.filter((error) => error.fieldIndex === fieldIndex)}
+  {const _displayableErrors = $derived(displayableErrors.filter((error) => error.fieldIndex === fieldIndex))}
   {#if _displayableErrors.length !== 0}
     <span
       id={`input-error-${attribute.name}${fieldIndex === undefined ? '' : `-${fieldIndex}`}`}
@@ -21,7 +21,7 @@
       aria-live="polite"
     >
       {#each _displayableErrors as displayableError, i (i)}
-        {@const { errorMessage } = displayableError}
+        {const { errorMessage } = $derived(displayableError)}
         {@render errorMessage()}
         {#if _displayableErrors.length - 1 !== i}<br />{/if}
       {/each}

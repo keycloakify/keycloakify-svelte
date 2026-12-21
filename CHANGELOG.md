@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-21] — `{@const}` tags migrated to declaration tags
+
+**Type:** chore
+
+### Changes
+
+- **No more `{@const}` deprecation warnings**: Svelte 5.62 deprecates `{@const ...}` in runes mode. The 11 occurrences
+  in 7 components are migrated with `sv migrate const` to declaration tags (`{const x = $derived(y)}`), same behavior.
+  Declaration tags exist since Svelte 5.56, so the `svelte` `^5.57.3` peer range stays.
+- Verified: `pnpm svelte:check` (0 errors, 0 warnings), `pnpm build` (publint: all good), `eslint .`,
+  `pnpm _format --list-different`.
+
+### Files modified
+
+- `src/login/Template.svelte`, `src/login/pages/Login.svelte`, `src/login/pages/WebauthnAuthenticate.svelte`
+- `src/login/components/FieldErrors.svelte`, `GroupLabel.svelte`, `InputTag.svelte`, `UserProfileFormFields.svelte`
+
 ## [2026-12-21] — Dependency update
 
 **Type:** chore

@@ -32,12 +32,13 @@
 </script>
 
 {#if isGrouplabel}
-  {@const groupDisplayHeader = attribute.group?.displayHeader ?? ''}
-  {@const groupDisplayDescription = attribute.group?.displayDescription ?? ''}
-  {@const groupHeaderText =
+  {const groupDisplayHeader = $derived(attribute.group?.displayHeader ?? '')}
+  {const groupDisplayDescription = $derived(attribute.group?.displayDescription ?? '')}
+  {const groupHeaderText = $derived(
     groupDisplayHeader !== ''
       ? advancedMsg(groupDisplayHeader)
-      : createRawSnippet(() => ({ render: () => attribute.group?.name ?? '' }))}
+      : createRawSnippet(() => ({ render: () => attribute.group?.name ?? '' })),
+  )}
   <div
     class={kcClsx('kcFormGroupClass')}
     {...html5DataAnnotations}
@@ -51,7 +52,7 @@
       </label>
     </div>
     {#if groupDisplayDescription !== ''}
-      {@const groupDescriptionText = advancedMsg(groupDisplayDescription)}
+      {const groupDescriptionText = $derived(advancedMsg(groupDisplayDescription))}
       <div class={kcClsx('kcLabelWrapperClass')}>
         <label
           id={`description-${attribute.group?.name}`}

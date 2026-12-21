@@ -77,7 +77,7 @@
     </div>
   {/snippet}
   {#snippet socialProvidersNode()}
-    {@const providers = social?.providers}
+    {const providers = $derived(social?.providers)}
     {#if realm.password && !!providers && !!providers.length}
       <div
         id="kc-social-providers"

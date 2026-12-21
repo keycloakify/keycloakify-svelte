@@ -63,7 +63,7 @@
 </script>
 
 {#each $formFieldStates as formFieldState, i (i)}
-  {@const { attribute, valueOrValues } = formFieldState}
+  {const { attribute, valueOrValues } = $derived(formFieldState)}
   <GroupLabel
     {attribute}
     isGroupStart={groupStartFlags[i]}
